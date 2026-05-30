@@ -160,7 +160,12 @@ export default function Home() {
     const ticker = setInterval(() => { i = (i + 1) % msgs.length; setLoadMsg(msgs[i]); }, 2000);
 
     try {
-      const res  = await fetch(`/api/analyze?lat=${lat}&lon=${lon}`);
+      // Fetch OSM from browser — avoids server-side IP blocks on Vercel/cloud
+      const { fetchOsmStatsBrowser } = await import("@/lib/analysis");
+      const osmStats = await fetchOsmStatsBrowser(lat, lon);
+      const osmParam = encodeURIComponent(JSON.stringify(osmStats));
+
+      const res  = await fetch(`/api/analyze?lat=${lat}&lon=${lon}&osm=${osmParam}`);
       const data = await res.json();
 
       if (!res.ok) {

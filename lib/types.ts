@@ -52,6 +52,7 @@ export interface AnalysisResult {
   climateData: ClimateData;
   osmStats: OsmStats;
   recommendations: Recommendation[];
+  warnings?: string[];
 }
 
 export interface GeocodeSuggestion {
